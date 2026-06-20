@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+logs/
+data/storage/
+downloads/
+
+# secrets / local config
+config.local.yml
+config.yml
+*.secret.yml
+
+# Claude Code session data
+.claude/

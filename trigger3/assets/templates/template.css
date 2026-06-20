@@ -1,0 +1,111 @@
+ /* PDF page setup (WeasyPrint / Chromium print) */
+ @page {
+      size: A4 portrait;
+      margin: 10mm 15mm 15mm 15mm;
+      /* top right bottom left */
+ }
+
+ html,
+ body {
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.1;
+      color: #000;
+ }
+
+ .header {
+      margin-bottom: 6mm;
+ }
+
+ .logo {
+      width: 45mm;
+      height: 7mm;
+      object-fit: contain;
+      display: block;
+ }
+
+ hr {
+      border: none;
+      border-top: 1px solid #000;
+      margin: 4mm 0 4mm 0;
+ }
+
+ .title {
+      text-align: center;
+      line-height: 0.8;
+      font-weight: 700;
+      font-size: 120%;
+      margin: 0 0 2mm 0;
+      white-space: pre-line;
+      /* aby šly řádky přes \n */
+ }
+
+ .warning{
+     background-color:#fffc00;
+ }
+
+ .subtitle {
+      text-align: center;
+      font-size: 80%;
+      margin: 0 0 6mm 0;
+      white-space: pre-line;
+ }
+
+ table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top:5mm;
+      margin-bottom:5mm;
+ }
+
+ td{
+     font-size: 110%;
+ }
+
+ td,
+ th {
+      vertical-align: top;
+ }
+
+ .k {
+      width: 30mm;
+      padding-right: 3mm;
+      white-space: nowrap;
+ } 
+
+.c4 {
+      text-align: right;
+      white-space: nowrap;
+ }
+
+ p {
+      margin: 0 0 3mm 0;
+      text-align: left;
+ }
+
+ .section-gap {
+      margin-top: 2mm;
+ }
+
+ ol {
+      margin: 0 0 3mm 0;
+      padding-left: 6mm;
+ }
+
+ ol li {
+      margin: 0 0 1.8mm 0;
+ }
+
+ .bold {
+      font-weight: 700;
+ }
+
+ .tbl-bottom td {
+      padding: 1.2mm 0;
+      vertical-align: top;
+ }
+
+ .tbl-bottom .k {
+      width: 120mm;
+      padding-right: 3mm;
+ }

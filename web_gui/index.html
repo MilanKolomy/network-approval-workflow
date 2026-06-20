@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+
+<head>
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <title>Automatizace</title>
+
+     <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+
+<body>
+     <h1>Automatické zpracování žádostí - existence sítí</h1>
+
+     <div id="statusBar" class="statusbar status-free"></div>
+     <button id="acquireBtn" type="button" hidden>Převzít ovládání</button>
+
+     <div class="cols">
+          <div class="col">
+               <h2><small class="muted">(T1)</small> Založení žadatele, zálohová faktura</h2>
+
+               <ul>
+                    <li>Založí záznam z e-mailu do řádku Excelu (Č.vyjádření)</li>
+                    <li>Vytvoří se zál. faktura dle typu žádosti</li>
+                    <li>Uloží se ZFA vč. příloh do adresáře (Č.vyjádření)</li>
+                    <li>Odešle se ZFA na e-mail žadatele</li>
+                    <li>Přejde na stav: Zálohová faktura odeslána</li>
+               </ul>
+
+               <form id="trigger1Form">
+                    <div class="row">
+                         <input id="genInvoices" name="generate_invoices" type="checkbox" checked />
+                         <label for="genInvoices">Generovat PDF zálohové faktury</label>
+                    </div>
+
+                    <div class="row">
+                         <input id="sendEmails" name="send_emails" type="checkbox" checked />
+                         <label for="sendEmails">Odeslat zfa na e-maily žadatelům</label>
+                    </div>
+
+                    <button class="runBtn" id="runBtn1" type="submit">Spustit</button>
+               </form>
+          </div>
+
+          <div class="col">
+               <h2><small class="muted">(T2)</small> Párování plateb, řádná faktura</h2>
+
+               <ul>
+                    <li>Projdou se e-maily "Pohyb na účtě"</li>
+                    <li>Dle VS se spárují (+ stav: Zálohová faktura odeslána) s řádky v Excelu</li>
+                    <li>U shody se vystaví řádná faktura (uloží do adresáře)</li>
+                    <li>Odešle se FA na e-mail žadatele</li>
+                    <li>Přejde na stav: Ověřit</li>
+               </ul>
+
+               <form id="trigger2Form">
+                    <div class="row">
+                         <input id="t2GenInvoices" type="checkbox" checked />
+                         <label for="t2GenInvoices">Generovat PDF faktury</label>
+                    </div>
+
+                    <div class="row">
+                         <input id="t2SendEmails" type="checkbox" checked />
+                         <label for="t2SendEmails">Odeslat fa na e-maily žadatelům</label>
+                    </div>
+
+                    <button class="runBtn" id="runBtn2" type="submit">Spustit</button>
+               </form>
+          </div>
+
+          <div class="col">
+               <h2><small class="muted">(T3)</small> Vyjádření ke styku</h2>
+
+               <ul>
+                    <li>Projde se Excel s řádky ve stavu: Ověřit a zároveň vyplněného sloupce DOJDE/NEDOJDE ke styku a
+                         zároveň datum Odeslat dne musí být <= dnešku</li>
+                    <li>Podle sloupce DOJDE/NEDOJDE ke styku se vygeneruje PDF</li>
+                    <li>Orazítkují se přílohy (neukládají se)</li>
+                    <li>Odešle se vyjádření PDF a orazítkované přílohy na e-mail žadatele</li>
+                    <li>Přejde na stav: Vyjádření odesláno</li>
+               </ul>
+
+               <form id="trigger3Form">
+                    <div class="row">
+                         <input id="t3SendEmails" type="checkbox" checked />
+                         <label for="t3SendEmails">Odeslat vyjádření na e-maily žadatelům</label>
+                    </div>
+
+                    <button class="runBtn" id="runBtn3" type="submit">Spustit</button>
+               </form>
+          </div>
+
+     </div>
+
+     <div id="log">Průběh procesu:</div>
+
+     <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

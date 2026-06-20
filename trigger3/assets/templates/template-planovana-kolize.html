@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="cs">
+
+<head>
+     <meta charset="utf-8" />
+     <title>Vyjádření</title>
+     <link rel="stylesheet" href="template.css">
+</head>
+
+<body>
+     <div class="header">
+          <img class="logo" src="{{logo_src}}" alt="Logo" />
+
+          <hr />
+
+          <p class="title">
+               Vyjádření k existenci podzemního komunikačního vedení veřejné komunikační sítě,<br>
+               podmínky a postup k zajištění ochrany podzemního komunikačního vedení<br>
+               společnosti Firma Europe, SE
+          </p>
+
+          <p class="subtitle">
+               vydané podle § 101 zákona č. 127/2005 Sb., o elektronických komunikacích v platném znění
+               a § 161 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), v platném znění
+          </p>
+     </div>
+
+     <table>
+          <tr>
+               <th class="k">Žadatel:</th>
+               <td><strong>{{zadatel_nazev}}</strong></td>
+          </tr>
+          <tr>
+               <th class="k">Stavebník:</th>
+               <td>{{stavebnik_jmeno}}</td>
+          </tr>
+          <tr>
+               <th class="k">Název stavby:</th>
+               <td>{{nazev_akce}}</td>
+          </tr>
+          <tr>
+               <th class="k">Dotčené území:</th>
+               <td>{{katastralni_uzemi}}</td>
+          </tr>
+     </table>
+
+     <table class="section-gap">
+          <tr>
+               <th class="k">Číslo jednací:</th>
+               <td>{{cislo_jednaci}}</td>
+               <td>Číslo vyjádření:</td>
+               <td>{{cislo_vyjadreni}}</td>
+          </tr>
+          <tr>
+               <th class="k">Vyřizuje:</th>
+               <td>{{vyrizuje}}</td>
+               <td></td>
+               <td></td>
+          </tr>
+     </table>
+
+     <p class="section-gap">
+          Na základě zpracování a posouzení Vámi podané žádost o vyjádření k existenci našich sítí Vám sdělujeme,
+          že ve Vaší zájmové oblasti <strong class="warning">dojde ke střetu s plánovanou trasou podzemního komunikačního vedení</strong>
+     </p>
+
+     <p>
+          Podzemní komunikační vedení, komunikační zařízení a jeho příslušenství je chráněno ochranným pásmem dle §102
+          zákona č. 127/2005 Sb., o elektronických komunikacích, které činí 1,5 m na každou stranu, měřeno od krajního
+          vedení v případě souběhu několika chrániček a kabelů. V ochranném pásmu komunikačního vedení je zakázáno bez
+          přechozího písemného souhlasu provádět jakékoliv stavební činnosti.
+     </p>
+
+     <p>
+          K povolení vašeho stavebního záměru stanovujeme tyto podmínky:
+     </p>
+
+     <ol>
+          <li>Stavebník nejpozději 30 dní před zahájením stavebních prací požádá společnost Firma Europe, SE o
+               stanovení podmínek práce v ochranném pásmu podzemního komunikačního vedení. V případě, že plánovaná trasa
+               bude již realizovaná, společnost Firma Europe, SE stanoví podmínky práce v ochranném pásmu
+               komunikačního vedení.</li>
+          <li>Vyjádření je platné pouze pro zájmové území určené a vyznačené žadatelem v projektové dokumentaci, kterou
+               žadatel předložil k žádosti o vyjádření a kterou společnost Firma Europe ověřila razítkem. Takto
+               ověřená projektová dokumentace žadatele je nedílnou součástí tohoto vyjádření.</li>
+          <li>V případě, kdy dojde k jakékoliv změně v projektové dokumentaci žadatele, pozbývá toto vyjádření platnosti
+               a je nutné požádat o nové vyjádření.</li>
+     </ol>
+
+
+
+     <p class="bold">
+          Toto vyjádření  je vyjádřením k územnímu nebo stavebnímu řízení a není souhlasem s činností v ochranném pásmu.					
+     </p>
+
+     <p class="bold">
+          Vyjádření platí 12 měsíců od data vydání.
+     </p>
+
+     <table class="tbl-bottom section-gap">
+          <tr>
+               <td class="k">Vyjádření vydala společnost Firma Europe, SE dne</td>
+               <td>{{datum}}</td>
+          </tr>
+     </table>
+
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+# Globální nastavení (volitelné)
+settings:
+  imap_host: mail.domena.cz
+  imap_user: vyjadreni@domena.cz
+  imap_pass: ""
+  imap_folder: INBOX
+  max_messages: 150
+
+  # Hlavní SMTP server
+  smtp_host: smtp.domena.cz
+  smtp_port: 587
+  smtp_user: vyjadreni@domena.com
+  smtp_pass: ""
+  smtp_tls: true     # STARTTLS (587)
+  smtp_ssl: false    # SMTPS (465) => pak smtp_tls false
+  mail_from: vyjadreni@domena.com
+  mail_from_name: "Firma"
+
+  # TEST režim – dokud to neodladíš
+  mail_test_to: mail@domena.cz
+
+  mail_to_copy: vyjadreni@domena.com
+
+
+  # pro dočasné ukládání příloh
+  downloads_dir: "downloads"
+  # poslední UID z e-mail boxu
+  state_file: "trigger1/last_uid.txt"
+  # povolení ověření prostředí před spuštěním
+  preflight_checks: true
+  preflight_strict: true
+
+
+# Seznam pravidel pro zpracování e-mailů
+email_rules:
+  # Trigger 1
+  - name: mawis-pdf
+    triggers: [1]
+    filter:
+      from_equals: ""
+      subject_contains:
+        - "Žádost o vyjádření č."
+    handler: pdf-parser
+
+  - name: vyjadreni-text
+    triggers: [1]
+    filter:
+      from_equals: ""
+      subject_contains:
+        - "Vyjádření k existenci sítí"
+        - "Žádost o souhlas činností v ochranném pásmu"
+        - "Vyjádření k projektové dokumentaci"
+        - "Žádost o prodloužení vyjádření/souhlasu"
+    handler: text-parser
+
+  # Trigger 2
+  - name: trigger2
+    triggers: [2]
+    filter:
+      from_equals: ""
+      subject_contains:
+        - "Pohyb na účtě"
+    handler: text-parser
+
+
+email:
+  body: |
+    Vážení,
+
+    na základě Vaší žádosti o {typ_zadosti} u společnosti
+    Firma zasíláme k úhradě zálohovou fakturu na náklady
+    spojené s vydáním vyjádření. Po uhrazení zálohové
+    faktury Vám bude obratem zaslána řádná faktura – daňový doklad.
+
+    Ve lhůtě do 30 dnů po uhrazení této zálohové faktury Vám bude vydáno
+    vyjádření. Pokud jste si objednali expresní vyřízení, bude zasláno do 5
+    dnů na Vámi uvedenou e-mailovou adresu.
+
+    Uhrazením zálohové faktury souhlasíte se zasíláním faktury a vyjádření
+    e-mailem.
+
+    S pozdravem,
+
+    Jan Vymyšlený
+    Firma
+
+
+email_trigger2:
+  body: |
+    Vážení,
+
+    v příloze Vám zasíláme fakturu - daňový doklad za Vyúčt. zálohy - 
+    Náklady spojené s vydáním vyjádření, na částku 0,00 Kč. Faktura je uhrazna neplaťte.
+
+    Ve lhůtě do 30 dnů po přijetí úhrady Vám bude vydáno vyjádření. Pokud 
+    jste si objednali expresní vyřízení bude zasláno do 5 dnů na Vámi 
+    uvedenou e-mailovou adresu.
+
+    S pozdravem,
+
+    Jan Vymyšlený
+    Firma
+
+
+# Pro odeslání reportu nenalezeno č.j. z Vyjadreni.pdf (starý záznam) pro Žádost o prodloužení vyjádření
+trigger1_report:
+  smtp_host: mail.domena.cz
+  smtp_port: 587
+  smtp_user: vyjadreni@domena.cz
+  smtp_pass: ""
+  smtp_tls: true
+  smtp_ssl: false
+  mail_from: vyjadreni@domena.cz
+  mail_from_name: "Vyjádření – automat"
+  mail_to: "vyjadreni@domena.com"
+
+
+# Pro odeslání reportu VS (párování s Excelem) při načtení přijatých plateb z banky
+trigger2_report:
+  smtp_host: mail.domena.cz
+  smtp_port: 587
+  smtp_user: vyjadreni@domena.cz
+  smtp_pass: ""
+  smtp_tls: true
+  smtp_ssl: false
+  mail_from: vyjadreni@domena.cz
+  mail_from_name: "Vyjádření – automat"
+  mail_to: "vyjadreni@domena.com"
+
+
+
+# Uložení souborů z PDF
+storage:
+  base_path: "data/storage"
+
+
+
+# Nastavení exportu do lokálního Excelu
+excel:
+  # cesta k XLSX souboru
+  path: "data/stavba.xlsx"
+  sheet: "sheet"
+
+
+# Ceník dle typu žádosti (mapování "Typ žádosti - vyjádření" -> Cena)
+prices:
+  "Vyjádření k existenci sítí": 123
+  "Vyjádření k projektové dokumentaci": 123
+  "Žádost o souhlas činností v ochranném pásmu": 123
+  "Žádost o prodloužení vyjádření/souhlasu": 80
+  prednostni_vyjadreni: 80
+  dgn: 80
+
+
+# Přístup do systému Pohoda
+XMLWorker:
+  url: "http://1.2.3.4:4444/xml"
+  user: "XMLWorker"
+  pass: ""
+  ico: "12345678"
+  application: "Python"
+  version: "2.0"
+  timeout_sec: 10
+
+
+# SMB složka přimountovaná do lokálního adresáře
+PohodaExport:
+  export_dir: "/mnt/pohoda_export"
+  lock_ttl_sec: 600
+
+
+# Vytvoření ZFA PDF z Pohody
+PohodaPrintPDF:
+  # agenda pro tisk (typicky: vydane_zalohove_faktury pro VZF)
+  agenda: "vydane_zalohove_faktury"
+  # reportId (dle tvého reportu v POHODĚ)
+  report_id: 240
+  # kam se má PDF ukládat na serveru s POHODOU (Windows cesta)
+  pdf_path_win_template: "D:\\DATA\\STORMWARE\\POHODA\\Export\\FA_{invoice_number}.pdf"
+  pdf_path_unc_template: "\\\\1.2.3.4\\export\\FA_{invoice_number}.pdf"
+
+# Vytvoření řádné FA PDF z Pohody (Trigger2)
+PohodaPrintPDFFinal:
+  # agenda pro tisk řádných faktur
+  agenda: "vydane_faktury"
+  # reportId pro řádné FA
+  report_id: 190
+  pdf_path_win_template: "D:\\DATA\\STORMWARE\\POHODA\\Export\\FA_{invoice_number}.pdf"
+  pdf_path_unc_template: "\\\\1.2.3.4\\export\\FA_{invoice_number}.pdf"
+
+
+trigger3:
+  # Řádky v Excelu, které se mají zpracovat
+  allowed_states:
+    - Ověřit
+
+  # Název dokumentu s vyjádřením
+  name_of_doc: "Vyjadreni.pdf"
+
+  allowed_kolize:
+    - Kolizní
+    - Kolizní poslat bez Mapy
+    - Nekolizní
+    - Plánovaná kolize
+    - Souhlas s PD
+    - Nesouhlas s PD
+    - Souhlas ochranné pásmo
+
+  # HTML šablony podle typu kolize
+  templates:
+    Kolizní: template-kolizni.html
+    Kolizní poslat bez Mapy: template-kolizni-bez-mapy.html
+    Nekolizní: template-nekolizni.html
+    Plánovaná kolize: template-planovana-kolize.html
+    Souhlas s PD: template-souhlas-pd.html
+    Nesouhlas s PD: template-nesouhlas-pd.html
+    Souhlas ochranné pásmo: template-ochranne-pasmo.html
+
+  template_vyrizuje:
+    Kolizní: "Jarka Vymyšlená"
+    Kolizní poslat bez Mapy: "Jarka Vymyšlená"
+    Nekolizní: "Jarka Vymyšlená"
+    Plánovaná kolize: "Jarka Vymyšlená"
+    Souhlas s PD: "Jan Vymyšlený"
+    Nesouhlas s PD: "Jan Vymyšlený"
+    Souhlas ochranné pásmo: "Jarka Vymyšlená"
+
+  # Razítko
+  stamp:
+    png: trigger3/assets/images/razitko.png
+
+    placement:
+      width_mm: 40.0
+      top_cm: 2.5
+      right_cm: 1.5
+      text_gap_mm: 2.0
+      font_size_pt: 12.0
+      image_virtual_dpi: 300
+
+  # Jaké soubory brát jako přílohy
+  attachment_exts:
+    - jpg
+    - jpeg
+    - png
+    - pdf
+
+  # Soubory, které v adresáři existují, ale NEJSOU přílohy
+  exclude_patterns:
+    #- Y1234*.pdf
+    - FA_Z*.pdf
+    - FA_2*.pdf
+    - Vyjadreni.pdf
+    - vyjadreni.pdf
+    - Puvodni_Vyjadreni.pdf
+    - Puvodni_vyjadreni.pdf
+
+  # E-mail odesílaný žadateli
+  email:
+    subject: "{duvod} Stavba: {nazev_akce}"
+    body: |
+      Dobrý den,
+      v příloze Vám zasíláme {duvod} podzemních sítí na stavbu:
+
+      {nazev_akce}
+
+      -- 
+
+      S pozdravem
+
+      Jarka Vymyšlená
+      oddělení ochrany sítí
+
+      Firma
+      Ulice č. 123
+      123 45  Praha 0

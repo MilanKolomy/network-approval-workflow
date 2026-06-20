@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="cs">
+
+<head>
+     <meta charset="utf-8" />
+     <title>Vyjádření</title>
+     <link rel="stylesheet" href="template.css">
+</head>
+
+<body>
+     <div class="header">
+          <img class="logo" src="{{logo_src}}" alt="Logo" />
+
+          <hr />
+
+          <p class="title">
+               Vyjádření k projektové dokumentaci pro územní / stavební řízení<br>
+               podmínky a postup k zajištění ochrany podzemního komunikačního vedení<br>
+               společnosti Firma Europe, SE
+          </p>
+
+          <p class="subtitle">
+               vydané podle § 101 zákona č. 127/2005 Sb., o elektronických komunikacích v platném znění
+               a § 161 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), v platném znění
+          </p>
+     </div>
+
+     <table>
+          <tr>
+               <th class="k">Žadatel:</th>
+               <td><strong>{{zadatel_nazev}}</strong></td>
+          </tr>
+          <tr>
+               <th class="k">Stavebník:</th>
+               <td>{{stavebnik_jmeno}}</td>
+          </tr>
+          <tr>
+               <th class="k">Název stavby:</th>
+               <td>{{nazev_akce}}</td>
+          </tr>
+          <tr>
+               <th class="k">Dotčené území:</th>
+               <td>{{katastralni_uzemi}}</td>
+          </tr>
+          <tr>
+               <th class="k">Datum přijetí žádosti: </th>
+               <td>{{datum_trigger2}}</td>
+          </tr>
+     </table>
+
+     <table class="section-gap">
+          <tr>
+               <th class="k">Číslo jednací:</th>
+               <td>{{cislo_jednaci}}</td>
+               <td>Číslo vyjádření:</td>
+               <td>{{cislo_vyjadreni}}</td>
+          </tr>
+          <tr>
+               <th class="k">Vyřizuje:</th>
+               <td>{{vyrizuje}}</td>
+               <td></td>
+               <td></td>
+          </tr>
+     </table>
+
+     <p class="section-gap">
+          Na základě posouzení Vámi a předložené projektové dokumentace výše uvedené stavby tímto vydáváme<br>
+          <strong class="warning">nesouhlasné stanovisko</strong>
+     </p>
+
+
+     <p>
+          S touto projektovou dokumentací a navrženým řešením dotčení s podzemním komunikačním vedením veřejné
+          komunikační sítě společnosti Firma Europe, SE:
+     </p>
+
+     <ol>
+          <li>Společnost Firma Europe, SE nesouhlasí s předloženou projektovou dokumentací z 09_2015. Důvodem je
+               plánovaná realizace protlaku v nebezpečně těsném souběhu v oblasti pod chodníkem. Vzhledem k tomu, že je
+               třeba při realizaci stavby postupovat tak, aby stávající kabelové trasy nebyly poškozeny a jejich provoz
+               nebyl ohrožen, požadujeme v místě protlaku nových souběžných kabelových tras minimální odstup ve
+               vzdálenosti 1 m. Proto žádáme o úpravu projektové dokumentace a znovuzaslání žádosti na její schválení.
+               Po odsouhlasení upravené PD je stavebník nebo jím pověřená třetí osoba před zahájením stavebních prací
+               povinen písemně požádat společnost Firma Europe, SE o souhlas s činností v ochranném pásmu
+               komunikačního vedení dle §102, odst. 4, zákona č. 127/2005 Sb. o elektronických komunikacích. K žádosti
+               bude přiložena prováděcí dokumentace stavby, ve které bude zakreslena trasa podzemního komunikačního
+               vedení společnosti Firma Europe, SE a zohledněno řešení ochrany sítě, odsouhlasené v předchozím
+               stupni. Součástí souhlasu s činností v ochranném pásmu bude stanovení konkrétních podmínek práce a
+               umístění stavby v ochranném pásmu komunikačního vedení, způsob a podmínky vytýčení apod.</li>
+          <li>Souhlas s činností v ochranném pásmu komunikačního vedení společnost Firma Europe, SE vydá žadateli,
+               pokud jsou v projektové dokumentaci splněny všechny podmínky práce a umístění zařízení v ochranném pásmu,
+               do 30 dnů od podání žádosti. Pokud stavebník požaduje vydání souhlasu s činností v ochranném pásmu do 5
+               pracovních dnů, může tuto skutečnost v žádosti uvést. Každá žádost o přednostní vyřízení je posuzována
+               individuálně a není na ni právní nárok.</li>
+          <li>Veškeré úkony se řídí platným sazebníkem, dostupným na www.firma.cz/sazebnik-uhrad/</li>
+          <li>Vyjádření je platné pouze pro projektovou dokumentaci, kterou žadatel předložil k žádosti o vyjádření a
+               kterou společnost Firma Europe, SE ověřila razítkem. Tato ověřená projektová dokumentace žadatele je
+               nedílnou součástí tohoto vyjádření.</li>
+          <li>V případě, kdy dojde k jakékoliv změně v projektové dokumentaci žadatele, pozbývá toto vyjádření platnosti
+               a je nutné požádat o nové vyjádření.</li>
+          <li>Vyjádření platí 12 měsíců ode dne jeho vydání, jeho platnost nelze prodloužit.</li>
+     </ol>
+
+
+
+
+     <p class="bold">
+          Toto vyjádření k projektové dokumentaci je vyjádřením k územnímu nebo stavebnímu řízení a není souhlasem s
+          činností v ochranném pásmu.
+     </p>
+
+
+     <table class="tbl-bottom section-gap">
+          <tr>
+               <td class="k">Vyjádření vydala společnost Firma Europe, SE dne</td>
+               <td>{{datum}}</td>
+          </tr>
+     </table>
+
+</body>
+
+</html>
